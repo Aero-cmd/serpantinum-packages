@@ -1,0 +1,80 @@
+{
+  "name": "serpantinum-packages",
+  "productName": "Packages",
+  "desktopName": "serpantinum-packages.desktop",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "description": "Desktop package manager for pacman and yay with live theme sync for Serpantinum and other Wayland setups.",
+  "author": "minted",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "node server/index.mjs",
+    "dev:web": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "start": "NODE_ENV=production node server/index.mjs",
+    "app": "electron .",
+    "launch": "bash scripts/launch.sh",
+    "launcher": "bash scripts/install-launcher.sh",
+    "pack": "npm run build && electron-builder --linux AppImage tar.gz",
+    "pack:dir": "npm run build && electron-builder --linux dir",
+    "pacman": "bash scripts/package-pacman.sh"
+  },
+  "build": {
+    "appId": "serpantinum-packages",
+    "productName": "Packages",
+    "executableName": "serpantinum-packages",
+    "artifactName": "serpantinum-packages-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "server/**/*",
+      "electron/**/*",
+      "assets/serpantinum-packages.png",
+      "assets/serpantinum-packages.svg",
+      "package.json"
+    ],
+    "asar": false,
+    "npmRebuild": false,
+    "linux": {
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ],
+      "icon": "build/icons",
+      "category": "Settings;PackageManager",
+      "synopsis": "Package manager for pacman and yay",
+      "description": "Search and manage official and AUR packages in a desktop app window that follows your theme.",
+      "syncDesktopName": true,
+      "desktop": {
+        "entry": {
+          "Name": "Packages",
+          "GenericName": "Package Manager",
+          "Comment": "Search and manage pacman and yay packages with desktop theme sync",
+          "Categories": "Settings;PackageManager;",
+          "Keywords": "package;pacman;yay;aur;wayland;install;remove;upgrade;",
+          "StartupWMClass": "serpantinum-packages",
+          "StartupNotify": "true",
+          "Terminal": "false",
+          "Type": "Application"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}
